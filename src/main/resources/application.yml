@@ -1,0 +1,46 @@
+# Archivo de configuración principal de Spring Boot en formato YAML
+
+# Perfil activo por defecto para el desarrollo local
+spring:
+  profiles:
+    active: "sqlite"
+
+---
+
+# ===================================================================
+# Configuración para el perfil 'sqlite' (desarrollo local)
+# ===================================================================
+spring:
+  config:
+    activate:
+      on-profile: "sqlite"
+  # Configuración de la fuente de datos (DataSource)
+  datasource:
+    url: "jdbc:sqlite:database.db"
+    driver-class-name: "org.sqlite.JDBC"
+  # Configuración de JPA (Java Persistence API)
+  jpa:
+    database-platform: "org.hibernate.community.dialect.SQLiteDialect"
+    hibernate:
+      ddl-auto: "update"
+
+---
+
+# ===================================================================
+# Configuración para el perfil 'postgres' (producción)
+# ===================================================================
+spring:
+  config:
+    activate:
+      on-profile: "postgres"
+  # Configuración de la fuente de datos (DataSource)
+  datasource:
+    url: "${DB_URL}"
+    username: "${DB_USER}"
+    password: "${DB_PASS}"
+    driver-class-name: "org.postgresql.Driver"
+  # Configuración de JPA (Java Persistence API)
+  jpa:
+    database-platform: "org.hibernate.dialect.PostgreSQLDialect"
+    hibernate:
+      ddl-auto: "update"
